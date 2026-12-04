@@ -1,4 +1,4 @@
-package Queue;
+package Queue.Questions;
 
 import java.util.LinkedList;
 import java.util.Queue;
