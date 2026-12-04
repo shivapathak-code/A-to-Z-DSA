@@ -5,28 +5,40 @@ import java.util.Queue;
 
 public class stackusingqueue {
     Queue<Integer> q1;
-    Queue<Integer> q2;
+   // Queue<Integer> q2;
 
     public stackusingqueue() {
         q1 = new LinkedList<>();
-        q2 = new LinkedList<>();
+        //q2 = new LinkedList<>();
 
     }
 
     public void push(int x)
     {
-      // insert kerne hain eleemnt ko q2 main;
-        q2.offer(x);
-        // shiift all eleemnt from q1 to q2;
+//      // insert kerne hain eleemnt ko q2 main;
+//        q2.offer(x);
+//        // shiift all eleemnt from q1 to q2;
+//
+//        while(!q1.isEmpty())
+//        {
+//            q2.offer(q1.poll());
+//        }
+//        // swap q1 and q1;
+//        Queue<Integer> temp = q1;
+//        q1 = q2;
+//        q2 = temp;
 
-        while(!q1.isEmpty())
+
+
+        // for single queue solution
+        q1.offer(x);
+        int n =  q1.size()-1;
+
+        for(int i = 1;i<n;i++)
         {
-            q2.offer(q1.poll());
+            int value = q1.poll();
+            q1.offer(value);
         }
-        // swap q1 and q1;
-        Queue<Integer> temp = q1;
-        q1 = q2;
-        q2 = temp;
     }
     public int pop()
     {
@@ -51,6 +63,7 @@ public class stackusingqueue {
         st.push(40);
 
         //System.out.println(st);
+        System.out.println(st.top());
         System.out.println(st.top());
         System.out.println(st.pop());
         System.out.println(st.top());
