@@ -204,13 +204,34 @@ public class BinaryTree {
 
         return ans;
     }
+
+    public static boolean searchEle(TreeNode root ,  int target)
+    {
+        if(root == null)
+        {
+            return false;
+        }
+
+        if(root.data == target)
+        {
+            return true;
+        }
+
+        boolean leftsubtree = searchEle(root.left , target);
+        boolean rightsubtree = searchEle(root.right , target);
+
+        boolean finalAns = leftsubtree || rightsubtree;
+
+        return finalAns;
+
+    }
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
 
         TreeNode root = createTree(sc);
        // System.out.println("pre Order Traversal");
-        System.out.println("leafNodes " + countLeafNode(root));
+        System.out.println("element find or not " + searchEle(root , 9));
         sc.close();
     }
 }
