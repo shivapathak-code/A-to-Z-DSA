@@ -69,13 +69,58 @@ public class BinaryTree {
             }
         }
     }
+
+    public static void modLOT(TreeNode root)
+    {
+        if(root == null)
+        {
+            return;
+        }
+
+        Queue<TreeNode> q = new LinkedList<>();
+        q.offer(root);
+        q.offer(null);
+
+        while(!q.isEmpty())
+        {
+            TreeNode front = q.poll();
+
+            if(front == null)
+            {
+                System.out.println();
+                //all child nodes are already inside the queue;
+                //that's why we need to push a null seprator;
+                //to indicate the end of finish of that child level
+                if(!q.isEmpty())
+                {
+                    q.offer(null);
+                }
+            }
+            else
+            {
+
+                System.out.print(front.data + " ,");
+
+                if(front.left != null)
+                {
+                    q.offer(front.left);
+                }
+                if(front.right != null)
+                {
+                    q.offer(front.right);
+                }
+            }
+        }
+    }
+
+
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
 
         TreeNode root = createTree(sc);
         System.out.println("Level Order Traversal");
-        levelOrderTraversal(root);
+        modLOT(root);
         sc.close();
     }
 }
