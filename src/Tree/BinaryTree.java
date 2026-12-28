@@ -158,13 +158,36 @@ public class BinaryTree {
 
 
     }
+
+    public static void postorderTraversal(TreeNode root)
+    {
+        if(root == null)
+        {
+            return;
+        }
+
+        // postorderTraversal ==  L R N;
+
+        // left subtree == by recursion
+
+        postorderTraversal(root.left);
+
+        //right subtree == by recursion
+
+        postorderTraversal(root.right);
+        // current node ko consider kerna hain
+        System.out.print(root.data + " ,");
+
+
+
+    }
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
 
         TreeNode root = createTree(sc);
         System.out.println("pre Order Traversal");
-        preorderTraversal(root);
+        postorderTraversal(root);
         sc.close();
     }
 }
