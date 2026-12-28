@@ -114,13 +114,36 @@ public class BinaryTree {
     }
 
 
+    public static void inorderTraversal(TreeNode root)
+    {
+        if(root == null)
+        {
+            return;
+        }
+
+        // inorderTraversal == L N R;
+        // left subtree == by recursion
+
+        inorderTraversal(root.left);
+
+        // current node ko consider kerna hain
+        System.out.print(root.data + " ,");
+
+        //right subtree == by recursion
+
+        inorderTraversal(root.right);
+
+
+    }
+
+
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
 
         TreeNode root = createTree(sc);
-        System.out.println("Level Order Traversal");
-        modLOT(root);
+        System.out.println("pre Order Traversal");
+        preorderTraversal(root);
         sc.close();
     }
 }
