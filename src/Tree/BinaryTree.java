@@ -181,13 +181,36 @@ public class BinaryTree {
 
 
     }
+
+    public static int countLeafNode(TreeNode root)
+    {
+        if(root == null)
+        {
+            return 0;
+        }
+
+        int currNode = 0;
+        //check  current node
+        if(root.left == null && root.right == null)
+        {
+            currNode++;
+        }
+
+        int leftsubT = countLeafNode(root.left);
+
+        int rightsubT = countLeafNode(root.right);
+
+        int ans = currNode+leftsubT+rightsubT;
+
+        return ans;
+    }
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
 
         TreeNode root = createTree(sc);
-        System.out.println("pre Order Traversal");
-        postorderTraversal(root);
+       // System.out.println("pre Order Traversal");
+        System.out.println("leafNodes " + countLeafNode(root));
         sc.close();
     }
 }
