@@ -137,6 +137,27 @@ public class BinaryTree {
     }
 
 
+    public static void preorderTraversal(TreeNode root)
+    {
+        if(root == null)
+        {
+            return;
+        }
+
+        // preorderTraversal == N L R;
+
+        // current node ko consider kerna hain
+        System.out.print(root.data + " ,");
+        // left subtree == by recursion
+
+        preorderTraversal(root.left);
+
+        //right subtree == by recursion
+
+        preorderTraversal(root.right);
+
+
+    }
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
