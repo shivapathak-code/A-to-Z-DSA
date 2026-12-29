@@ -225,6 +225,20 @@ public class BinaryTree {
         return finalAns;
 
     }
+
+    public int maxDepth(TreeNode root) {
+
+        if(root == null)
+        {
+            return 0;
+
+        }
+        // ek case ham solve kerte hain
+        // baki recursion sambhal lega;
+
+        return 1+Math.max(maxDepth(root.left),maxDepth(root.right));
+
+    }
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
