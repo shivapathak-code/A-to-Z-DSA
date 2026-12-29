@@ -239,6 +239,37 @@ public class BinaryTree {
         return 1+Math.max(maxDepth(root.left),maxDepth(root.right));
 
     }
+
+    public int height(TreeNode root) {
+
+        if(root == null)
+        {
+            return 0;
+
+        }
+        // ek case ham solve kerte hain
+        // baki recursion sambhal lega;
+
+        return 1+Math.max(height(root.left),height(root.right));
+
+    }
+    public int diameterOfBinaryTree(TreeNode root) {
+
+        if(root == null)
+        {
+            return 0;
+        }
+
+        //ek case ham solve karenge baki recusion sambhal lega
+
+        int LST = diameterOfBinaryTree(root.left);
+        int RST = diameterOfBinaryTree(root.right);
+
+        int MaincurrNode = (height(root.left)-1) + 2 + (height(root.right)-1); // isem ham node nhi edge ount ker rahe hain // tanhi ek kam liya hain -1;
+        int ans = Math.max(LST , Math.max(RST , MaincurrNode));
+        return ans;
+    }
+
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
